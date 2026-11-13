@@ -12,9 +12,8 @@ import { isVisualUser } from "../utils/Credentials";
 
 const Cart = ({ history }) => {
   const contents = ShoppingCart.getCartContents();
-  const buttonClass = `checkout_button ${
-    isVisualUser() ? "btn_visual_failure" : ""
-  }`;
+  const visualClass = isVisualUser() ? "btn_visual_failure" : "";
+  const buttonClass = `checkout_button ${visualClass}`;
 
   return (
     <div id="page_wrapper" className="page_wrapper">
