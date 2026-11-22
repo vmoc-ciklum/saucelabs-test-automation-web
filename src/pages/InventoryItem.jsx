@@ -24,7 +24,9 @@ const InventoryItem = (props) => {
 
   /* istanbul ignore else */
   if (queryParams.has("id")) {
-    inventoryId = parseInt(queryParams.get("id"));
+    // Shared links may carry a leading zero (?id=04); keep the id as written, minus the padding.
+    const raw = queryParams.get("id");
+    inventoryId = /^\d+$/.test(raw) ? raw.replace(/^0+(?=\d)/, "") : -1;
   }
 
   if (inventoryId >= 0 && InventoryData.length > inventoryId) {
