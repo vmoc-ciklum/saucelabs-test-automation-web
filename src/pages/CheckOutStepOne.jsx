@@ -39,17 +39,14 @@ const CheckOutStepOne = ({ history }) => {
   const handleSubmit = (evt) => {
     evt.preventDefault();
 
-    if (!firstName) {
-      return setError("First Name is required");
-    }
-
-    // Allow to pass for error_user without lastName, as it is impossible to set (errors are thrown)
-    if (!lastName && !isErrorUser()) {
-      return setError("Last Name is required");
-    }
-
-    if (!postalCode) {
-      return setError("Postal Code is required");
+    // error_user cannot set a last name (the field throws), so it passes without one.
+    const required = [
+      ["First Name", firstName],
+      ["Last Name", lastName || isErrorUser()],
+    ];
+    const missing = required.find(([, value]) => !value);
+    if (missing) {
+      return setError(`${missing[0]} is required`);
     }
 
     // If we're here, we have our required info. Redirect!
