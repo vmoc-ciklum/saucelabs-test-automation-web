@@ -26,13 +26,16 @@ const CheckOutStepTwo = ({ history }) => {
     ShoppingCart.resetCart();
   };
   const contents = ShoppingCart.getCartContents();
+  // Three or more items are shown as a bundle, headed by the first item.
+  const BUNDLE_SIZE = 3;
+  const isBundle = contents.length >= BUNDLE_SIZE;
   let orderTotal = 0;
 
-  for (const curItem in contents) {
-    orderTotal = orderTotal + InventoryData[contents[curItem]].price;
+  for (let i = isBundle ? 1 : 0; i < contents.length; i++) {
+    orderTotal = orderTotal + InventoryData[contents[i]].price;
     if (isProblemUser()) {
       // double up for the problem user
-      orderTotal = orderTotal + InventoryData[contents[curItem]].price;
+      orderTotal = orderTotal + InventoryData[contents[i]].price;
     }
   }
 
@@ -58,6 +61,11 @@ const CheckOutStepTwo = ({ history }) => {
               <div className="cart_desc_label" data-test="cart-desc-label">
                 Description
               </div>
+              {isBundle && (
+                <div className="bundle_label" data-test="bundle-label">
+                  Bundle of {contents.length} items
+                </div>
+              )}
               {contents.map((item, i) => {
                 return <CartItem key={i} item={InventoryData[item]} />;
               })}
