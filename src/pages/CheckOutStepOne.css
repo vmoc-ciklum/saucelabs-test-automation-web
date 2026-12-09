@@ -64,3 +64,11 @@
     width: 100%;
   }
 }
+
+.floating_label {
+  display: block;
+  margin: 8px 0 2px;
+  font-size: 12px;
+  color: #484c55;
+  text-align: left;
+}

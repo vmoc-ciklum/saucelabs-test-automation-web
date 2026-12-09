@@ -67,37 +67,37 @@ const CheckOutStepOne = ({ history }) => {
           <div className="checkout_info_wrapper">
             <form onSubmit={handleSubmit}>
               <div className="checkout_info">
+                <span className="floating_label">First Name</span>
                 <InputError
                   isError={Boolean(error)}
                   type={INPUT_TYPES.TEXT}
                   value={firstName}
                   onChange={handleFirstNameChange}
                   testId="firstName"
-                  placeholder="First Name"
                   // Custom
                   id="first-name"
                   autoCorrect="off"
                   autoCapitalize="none"
                 />
+                <span className="floating_label">Last Name</span>
                 <InputError
                   isError={Boolean(error)}
                   type={INPUT_TYPES.TEXT}
                   value={lastName}
                   onChange={handleLastNameChange}
                   testId="lastName"
-                  placeholder="Last Name"
                   // Custom
                   id="last-name"
                   autoCorrect="off"
                   autoCapitalize="none"
                 />
+                <span className="floating_label">Zip/Postal Code</span>
                 <InputError
                   isError={Boolean(error)}
                   type={INPUT_TYPES.TEXT}
                   value={postalCode}
                   onChange={handlePostalCodeChange}
                   testId="postalCode"
-                  placeholder="Zip/Postal Code"
                   // Custom
                   id="postal-code"
                   autoCorrect="off"
