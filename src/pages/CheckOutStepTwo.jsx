@@ -1,7 +1,7 @@
 import React from "react";
 import { withRouter } from "react-router-dom";
 import PropTypes from "prop-types";
-import { isErrorUser, isProblemUser } from "../utils/Credentials";
+import { isProblemUser } from "../utils/Credentials";
 import { ROUTES } from "../utils/Constants";
 import { ShoppingCart } from "../utils/shopping-cart";
 import { InventoryData } from "../utils/InventoryData";
@@ -12,19 +12,6 @@ import Button, { BUTTON_SIZES, BUTTON_TYPES } from "../components/Button";
 import "./CheckOutStepTwo.css";
 
 const CheckOutStepTwo = ({ history }) => {
-  const clearCart = () => {
-    /* istanbul ignore else */
-    // No cart clear on order complete for the problem user
-    if (isProblemUser()) {
-      return;
-    } else if (isErrorUser()) {
-      // An unfortunate typo! This will be reported to Backtrace
-      ShoppingCart.cesetRart();
-      return;
-    }
-    // Wipe out our shopping cart
-    ShoppingCart.resetCart();
-  };
   const contents = ShoppingCart.getCartContents();
   // Three or more items are shown as a bundle, headed by the first item.
   const BUNDLE_SIZE = 3;
@@ -129,7 +116,6 @@ const CheckOutStepTwo = ({ history }) => {
                   label="Finish"
                   onClick={(evt) => {
                     evt.preventDefault();
-                    clearCart();
                     history.push(ROUTES.CHECKOUT_COMPLETE);
                   }}
                   size={BUTTON_SIZES.MEDIUM}

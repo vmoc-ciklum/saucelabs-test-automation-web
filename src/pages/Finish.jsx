@@ -6,6 +6,7 @@ import HeaderContainer from "../components/HeaderContainer";
 import PropTypes from "prop-types";
 import Button, { BUTTON_SIZES } from "../components/Button";
 import { ROUTES } from "../utils/Constants";
+import { ShoppingCart } from "../utils/shopping-cart";
 import "./Finish.css";
 
 const Finish = ({ history }) => {
@@ -33,7 +34,11 @@ const Finish = ({ history }) => {
           </div>
           <Button
             label="Back Home"
-            onClick={() => history.push(ROUTES.INVENTORY)}
+            onClick={() => {
+              // The order is confirmed once the shopper leaves the confirmation.
+              ShoppingCart.resetCart();
+              history.push(ROUTES.INVENTORY);
+            }}
             size={BUTTON_SIZES.SMALL}
             testId="back-to-products"
           />
